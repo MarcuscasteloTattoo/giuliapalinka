@@ -371,7 +371,7 @@ footer { border-top-color: rgba(206, 101, 6, .4); }
 .q-progress-top { display: flex; justify-content: space-between; font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--laranja); margin-bottom: .6rem; }
 .q-progress-top #q-pct { color: var(--muted-fg); letter-spacing: .1em; }
 .q-bar { height: 2px; background: rgba(255, 255, 255, .12); overflow: hidden; }
-.q-bar span { display: block; height: 100%; width: 20%; background: var(--laranja); transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+.q-bar span { display: block; height: 100%; width: 17%; background: var(--laranja); transition: width .45s cubic-bezier(.2, .7, .2, 1); }
 .q-step { border: 0; margin: 0; padding: 0; min-width: 0; }
 .q-step.q-in { animation: q-in .42s cubic-bezier(.2, .7, .2, 1) both; }
 .q-step.q-in.q-voltando { animation-name: q-in-back; }
@@ -393,6 +393,19 @@ footer { border-top-color: rgba(206, 101, 6, .4); }
 .q-opt input:checked + span { border-color: var(--laranja); background: rgba(206, 101, 6, .12); }
 .q-opt input:checked + span::after { background: var(--laranja); border-color: var(--laranja); box-shadow: inset 0 0 0 3px #1B1B1B; }
 .q-opt input:focus-visible + span { outline: 2px solid var(--laranja); outline-offset: 2px; }
+.q-img { margin-top: 1.5rem; display: grid; gap: .75rem; }
+.q-img-drop { display: grid; justify-items: center; gap: .35rem; padding: 1.75rem 1rem; border: 1px dashed rgba(206, 101, 6, .6); background: #1B1B1B; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+.q-img-drop:hover, .q-img-drop:focus-visible, .q-img-drop.over { border-color: var(--laranja); background: rgba(206, 101, 6, .08); outline: none; }
+.q-img-drop svg { width: 2rem; height: 2rem; color: var(--laranja); }
+.q-img-drop strong { font-weight: 500; font-size: 1rem; color: var(--branco); }
+.q-img-drop span { font-size: .85rem; color: var(--muted-fg); }
+.q-img-colar { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: var(--branco); font: inherit; font-size: .95rem; cursor: pointer; }
+.q-img-colar:hover { border-color: var(--laranja); color: var(--laranja); }
+.q-img-colar svg { width: 1.15rem; height: 1.15rem; }
+.q-img-prev { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; padding: .75rem; border: 1px solid var(--laranja); background: rgba(206, 101, 6, .08); }
+.q-img-prev img { width: 6rem; height: 6rem; object-fit: cover; }
+.q-img-remover { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--muted-fg); font: inherit; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; cursor: pointer; }
+.q-img.tem-imagem .q-img-drop, .q-img.tem-imagem .q-img-colar { display: none; }
 .quiz textarea { margin-top: 1.25rem; min-height: 9rem; font-size: 1rem; }
 .q-fields { margin-top: 1.5rem; display: grid; gap: 1.1rem; }
 .quiz input:not([type="hidden"]):not(.hp) { min-height: 3.25rem; font-size: 1rem; }
@@ -585,7 +598,7 @@ src="https://www.facebook.com/tr?id=1385956953305576&ev=PageView&noscript=1"
           <input type="hidden" id="local" name="local">
 
           <div class="q-progress" aria-hidden="true">
-            <div class="q-progress-top"><span id="q-count">Etapa 1 de 5</span><span id="q-pct">20%</span></div>
+            <div class="q-progress-top"><span id="q-count">Etapa 1 de 6</span><span id="q-pct">17%</span></div>
             <div class="q-bar"><span id="q-bar-fill"></span></div>
           </div>
           <p class="sr-only" id="q-status" aria-live="polite"></p>
@@ -624,8 +637,30 @@ src="https://www.facebook.com/tr?id=1385956953305576&ev=PageView&noscript=1"
                 <input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" enterkeyhint="next" placeholder="(15) 99999-9999">
               </div>
               <div>
+                <label for="idade">Sua idade</label>
+                <input id="idade" name="idade" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="next" placeholder="Ex.: 27">
+              </div>
+              <div>
                 <label for="instagram">Instagram <span class="q-opt-tag">opcional</span></label>
-                <input id="instagram" name="instagram" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" placeholder="@seuperfil">
+                <input id="instagram" name="instagram" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="@seuperfil">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="q-step" data-step="6" hidden>
+            <legend class="q-title" tabindex="-1">Quer enviar uma imagem de referência?</legend>
+            <p class="q-hint">Uma foto, um print ou um desenho ajudam a entender sua ideia. É opcional: se não tiver, é só enviar.</p>
+            <div class="q-img" id="q-img">
+              <input type="file" id="imagem" accept="image/*" class="sr-only" tabindex="-1">
+              <label for="imagem" class="q-img-drop" id="q-img-drop" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <strong>Escolher imagem</strong>
+                <span>Da galeria, câmera ou arquivos</span>
+              </label>
+              <button type="button" class="q-img-colar" id="q-img-colar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Colar imagem copiada</button>
+              <div class="q-img-prev" id="q-img-prev" hidden>
+                <img id="q-img-thumb" alt="Imagem de referência escolhida">
+                <button type="button" class="q-img-remover" id="q-img-remover">Remover imagem</button>
               </div>
             </div>
           </fieldset>
@@ -861,6 +896,12 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
     const p = passos[i];
     if (p.dataset.campo && !$(p.dataset.campo).value) return "Escolha uma opção para continuar.";
     if (i === 3 && !$("ideia").value.trim()) return "Conte um pouco da sua ideia para continuar.";
+    if (i === 4) {
+      if (!$("nome").value.trim()) return "Informe seu nome.";
+      if (!normPhone($("whatsapp").value)) return "Digite o DDD e o celular com o 9. Ex.: (15) 99999-9999";
+      const id = parseInt($("idade").value, 10);
+      if (!(id >= 10 && id <= 99)) return "Informe sua idade.";
+    }
     return "";
   }
   function irPara(i, voltando = false) {
@@ -894,12 +935,65 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
   $("q-next").addEventListener("click", () => irPara(atual + 1));
   $("q-back").addEventListener("click", () => irPara(atual - 1, true));
   /* Enter: avança entre os campos de contato e envia no último */
-  ["nome", "whatsapp", "instagram"].forEach((id, k, ids) => {
+  ["nome", "whatsapp", "idade", "instagram"].forEach((id, k, ids) => {
     $(id).addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;
       e.preventDefault();
-      if (k < ids.length - 1) $(ids[k + 1]).focus(); else form.requestSubmit ? form.requestSubmit(btn) : btn.click();
+      if (k < ids.length - 1) $(ids[k + 1]).focus(); else irPara(atual + 1);
     });
+  });
+  $("idade").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2); });
+
+  /* Imagem de referência (opcional): galeria/câmera, colar (Ctrl+V, ⌘V ou botão) ou arrastar.
+     A imagem é reduzida no próprio celular (máx. 1600 px, JPEG) antes de ir para o Make. */
+  let imagemRef = null;
+  const caixaImg = $("q-img"), drop = $("q-img-drop");
+  function reduzir(arquivo) {
+    return new Promise((ok) => {
+      const url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = () => {
+        const max = 1600, r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob((b) => ok(b || arquivo), "image/jpeg", 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); ok(arquivo); };
+      img.src = url;
+    });
+  }
+  async function usarImagem(arquivo) {
+    if (!arquivo || !/^image\//.test(arquivo.type)) { err.textContent = "Esse arquivo não é uma imagem."; err.hidden = false; return; }
+    err.hidden = true;
+    imagemRef = await reduzir(arquivo);
+    $("q-img-thumb").src = URL.createObjectURL(imagemRef);
+    $("q-img-prev").hidden = false; caixaImg.classList.add("tem-imagem");
+    log("Imagem de referência: " + Math.round(imagemRef.size / 1024) + " KB");
+  }
+  function removerImagem() {
+    imagemRef = null; $("imagem").value = ""; $("q-img-prev").hidden = true; caixaImg.classList.remove("tem-imagem");
+  }
+  $("imagem").addEventListener("change", (e) => usarImagem(e.target.files && e.target.files[0]));
+  $("q-img-remover").addEventListener("click", removerImagem);
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("imagem").click(); } });
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); usarImagem(e.dataTransfer.files[0]); });
+  document.addEventListener("paste", (e) => {
+    if (atual !== total - 1) return;
+    const item = [...(e.clipboardData ? e.clipboardData.items : [])].find((i) => i.type.startsWith("image/"));
+    if (item) { e.preventDefault(); usarImagem(item.getAsFile()); }
+  });
+  $("q-img-colar").addEventListener("click", async () => {
+    try {
+      const itens = await navigator.clipboard.read();
+      for (const it of itens) {
+        const tipo = it.types.find((t) => t.startsWith("image/"));
+        if (tipo) { const b = await it.getType(tipo); return usarImagem(new File([b], "colada." + tipo.split("/")[1], { type: tipo })); }
+      }
+      err.textContent = "Não há imagem copiada. Copie uma imagem e toque de novo, ou use \"Escolher imagem\"."; err.hidden = false;
+    } catch (e) {
+      err.textContent = "Seu navegador não liberou a área de transferência. Use \"Escolher imagem\" ou cole com o teclado (⌘V / Ctrl+V)."; err.hidden = false;
+    }
   });
   atualizarNav();
 
@@ -955,12 +1049,14 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
       const chave = JSON.stringify(Object.assign({}, dados, { data_envio: "", pagina: "" }));
       if (!site.webhook || chave === ultimoEnvio) return Promise.resolve(); /* evita duplicar o mesmo orçamento */
       ultimoEnvio = chave;
-      const corpo = new URLSearchParams(dados).toString();
+      let corpo = new URLSearchParams(dados).toString();
+      const comImagem = !!imagemRef;
+      if (comImagem) { corpo = new FormData(); Object.keys(dados).forEach((k) => corpo.append(k, dados[k])); corpo.append("imagem", imagemRef, "referencia.jpg"); }
       /* reserva: sendBeacon (só se o fetch for recusado) */
       const viaBeacon = (motivo) => {
         let ok = false;
         try {
-          if (navigator.sendBeacon) ok = navigator.sendBeacon(site.webhook, new Blob([corpo], { type: "application/x-www-form-urlencoded" }));
+          if (navigator.sendBeacon) ok = navigator.sendBeacon(site.webhook, comImagem ? corpo : new Blob([corpo], { type: "application/x-www-form-urlencoded" }));
         } catch (e) {}
         log("Fetch falhou (" + motivo + "). Reserva sendBeacon: " + (ok ? "colocado na fila" : "também recusado"));
       };
@@ -968,14 +1064,14 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
       log("Webhook: enviando para o Make…");
       let envio;
       try {
-        envio = fetch(site.webhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo })
+        envio = fetch(site.webhook, comImagem ? { method: "POST", mode: "no-cors", body: corpo } : { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: corpo })
           .then(() => log("Webhook: o Make recebeu o envio ✓"))
           .catch((e) => viaBeacon(e && e.message || "erro de rede"));
       } catch (e) {
         viaBeacon(e && e.message || "erro");
         return espera(400);
       }
-      return Promise.race([envio, espera(4000).then(() => log("Webhook: sem resposta em 4 s, seguindo assim mesmo"))]);
+      return Promise.race([envio, espera(comImagem ? 8000 : 4000).then(() => log("Webhook: sem resposta em 4 s, seguindo assim mesmo"))]);
     } catch (e) {
       log("Webhook: ERRO " + (e && e.message));
       return Promise.resolve();
@@ -1000,8 +1096,7 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
     const phone = normPhone(v("whatsapp"));
     const insta = v("instagram").replace(/^@+/, "").replace(/\s+/g, "");
     for (let i = 0; i < total - 1 && !msg; i++) { msg = validarPasso(i); if (msg) { irPara(i, true); } }
-    if (!msg && !v("nome")) msg = "Informe seu nome.";
-    else if (!msg && !phone) msg = "Digite o DDD e o celular com o 9. Ex.: (15) 99999-9999";
+
     if (msg) { err.textContent = msg; err.hidden = false; return; }
     if (enviando) return;
     err.hidden = true;
@@ -1009,22 +1104,26 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
       site.mensagemWhatsApp,
       `*Nome:* ${v("nome")}`,
       `*WhatsApp:* ${fmt(phone)}`,
+      `*Idade:* ${v("idade")} anos`,
       insta && `*Instagram:* @${insta}`,
       v("estilo") && `*Estilo:* ${v("estilo")}`,
       v("tamanho") && `*Tamanho aproximado:* ${v("tamanho")}`,
       v("local") && `*Região do corpo:* ${v("local")}`,
       `*Ideia:* ${v("ideia")}`,
+      imagemRef && `*Imagem de referência:* enviada pelo formulário 📎`,
     ].filter(Boolean).join("\n");
     const dados = {
       nome: v("nome"),
       whatsapp: fmt(phone),
       whatsapp_numero: "55" + phone,
+      idade: v("idade"),
       instagram: insta ? "@" + insta : "",
       local_do_corpo: v("local"),
       tamanho: v("tamanho"),
       estilo: v("estilo"),
       orcamento: "",
       ideia: v("ideia"),
+      imagem_referencia: imagemRef ? "sim" : "não",
       data_envio: dataBR(),
       pagina: location.href,
     };
